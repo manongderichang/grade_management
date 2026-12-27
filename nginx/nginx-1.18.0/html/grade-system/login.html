@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="大学生成绩管理系统登录">
+    <title>登录 · 大学生成绩管理系统</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/login.css?v=1.0.3">
+</head>
+<body class="login-body">
+<main class="login-shell">
+    <section class="login-hero">
+        <div class="hero-orb hero-orb-one"></div>
+        <div class="hero-orb hero-orb-two"></div>
+        <div class="hero-grid"></div>
+
+        <div class="hero-brand">
+            <div class="brand-mark">绩</div>
+            <div>
+                <div class="brand-name">大学生成绩管理系统</div>
+                <div class="brand-en">ACADEMIC RECORDS</div>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-kicker"><span></span>教务管理 · 课程设计</div>
+            <h1>让每一份成绩，<br><em>都有迹可循。</em></h1>
+            <p>面向高校真实教学场景，围绕专业、班级、课程、教学班与成绩，构建清晰、可靠、可追溯的教务数据链路。</p>
+            <div class="hero-points">
+                <div class="hero-point">
+                    <span class="point-icon" data-icon="shield" data-icon-size="17"></span>
+                    <div><strong>多角色协同</strong><small>管理员 / 教师 / 学生分权</small></div>
+                </div>
+                <div class="hero-point">
+                    <span class="point-icon" data-icon="barChart" data-icon-size="17"></span>
+                    <div><strong>全过程记录</strong><small>录入、草稿、发布、查询</small></div>
+                </div>
+                <div class="hero-point">
+                    <span class="point-icon" data-icon="checkCircle" data-icon-size="17"></span>
+                    <div><strong>规则化计算</strong><small>总评、绩点、等级自动生成</small></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-footer">
+            <div class="hero-stat"><strong>4</strong><span>专业方向</span></div>
+            <div class="hero-stat"><strong>48</strong><span>教学班</span></div>
+            <div class="hero-stat"><strong>240</strong><span>成绩记录</span></div>
+            <div class="hero-note">Spring Boot · MyBatis · MySQL · Nginx</div>
+        </div>
+    </section>
+
+    <section class="login-panel">
+        <div class="login-card">
+            <div class="login-mobile-brand">
+                <div class="brand-mark">绩</div>
+                <div>
+                    <div class="brand-name">大学生成绩管理系统</div>
+                    <div class="brand-en">ACADEMIC RECORDS</div>
+                </div>
+            </div>
+
+            <div class="login-eyebrow">WELCOME BACK</div>
+            <h2>登录教务平台</h2>
+            <p class="login-desc">使用管理员、教师或学生账号进入系统</p>
+
+            <form id="loginForm" novalidate autocomplete="off">
+                <label class="login-field">
+                    <span>账号</span>
+                    <div class="login-input-wrap">
+                        <span class="input-icon" data-icon="user"></span>
+                        <input type="text" id="username" name="username" placeholder="学号 / 工号 / 管理员账号" autocomplete="username" autofocus required>
+                    </div>
+                </label>
+                <label class="login-field">
+                    <span>密码</span>
+                    <div class="login-input-wrap">
+                        <span class="input-icon" data-icon="lock"></span>
+                        <input type="password" id="password" name="password" placeholder="请输入登录密码" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" id="togglePassword" aria-label="显示密码">
+                            <span data-icon="eye"></span>
+                        </button>
+                    </div>
+                </label>
+
+                <div class="login-error" id="loginError" role="alert" hidden>
+                    <span data-icon="alert"></span>
+                    <span id="loginErrorText"></span>
+                </div>
+
+                <button type="submit" class="login-submit" id="loginBtn">
+                    <span>登录系统</span>
+                    <span data-icon="chevronRight"></span>
+                </button>
+            </form>
+
+            <div class="demo-section">
+                <div class="demo-head">
+                    <span>演示账号</span>
+                    <small>点击即可填充并登录 · 密码均为 123456</small>
+                </div>
+                <div class="demo-grid">
+                    <button type="button" class="demo-account" data-username="admin">
+                        <span class="demo-role admin">管理员</span>
+                        <span class="demo-name">系统管理员</span>
+                        <span class="demo-user">admin</span>
+                    </button>
+                    <button type="button" class="demo-account" data-username="T1001">
+                        <span class="demo-role teacher">教师</span>
+                        <span class="demo-name">张伟</span>
+                        <span class="demo-user">T1001</span>
+                    </button>
+                    <button type="button" class="demo-account" data-username="2023010101">
+                        <span class="demo-role student">学生</span>
+                        <span class="demo-name">王梓涵</span>
+                        <span class="demo-user">2023010101</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="login-tip">
+                <span data-icon="info"></span>
+                <span>MySQL 账号 root，密码 qwer1234；请先导入 <code>grade_management.sql</code>。</span>
+            </div>
+        </div>
+
+        <div class="login-copyright">大学生成绩管理系统 · Java Web 课程设计</div>
+    </section>
+</main>
+
+<script src="js/icons.js?v=1.0.3"></script>
+<script src="js/api.js?v=1.0.3"></script>
+<script src="js/ui.js?v=1.0.3"></script>
+<script src="js/login.js?v=1.0.3"></script>
+</body>
+</html>

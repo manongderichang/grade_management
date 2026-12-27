@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.grade.mapper.MajorMapper">
+
+    <select id="selectList" resultType="com.grade.entity.Major">
+        SELECT m.id, m.major_code, m.major_name, m.college_name, m.duration_years, m.created_at,
+               (SELECT COUNT(*) FROM class_info c WHERE c.major_id = m.id) AS class_count
+        FROM major m
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (m.major_code LIKE CONCAT('%', #{keyword}, '%')
+                     OR m.major_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY m.major_code
+    </select>
+
+    <select id="selectById" resultType="com.grade.entity.Major">
+        SELECT m.id, m.major_code, m.major_name, m.college_name, m.duration_years, m.created_at,
+               (SELECT COUNT(*) FROM class_info c WHERE c.major_id = m.id) AS class_count
+        FROM major m
+        WHERE m.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO major (major_code, major_name, college_name, duration_years)
+        VALUES (#{majorCode}, #{majorName}, #{collegeName}, #{durationYears})
+    </insert>
+
+    <update id="update">
+        UPDATE major
+        SET major_code = #{majorCode},
+            major_name = #{majorName},
+            college_name = #{collegeName},
+            duration_years = #{durationYears}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM major WHERE id = #{id}
+    </delete>
+
+    <select id="countClasses" resultType="long">
+        SELECT COUNT(*) FROM class_info WHERE major_id = #{majorId}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM major
+    </select>
+
+</mapper>

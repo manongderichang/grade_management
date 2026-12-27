@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="大学生成绩管理系统">
+    <title>大学生成绩管理系统</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/app.css?v=1.0.3">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">绩</div>
+            <div>
+                <div class="brand-title">成绩管理系统</div>
+                <div class="brand-sub">ACADEMIC RECORDS</div>
+            </div>
+        </div>
+        <div class="side-nav-label">教务工作台</div>
+        <nav class="sidebar-nav" id="nav" aria-label="主导航"></nav>
+        <div class="sidebar-foot">
+            <strong>数据规范 · 操作留痕</strong>
+            成绩发布前可修改，发布后学生可查询，管理员可撤回。
+        </div>
+    </aside>
+    <div class="sidebar-mask" id="sidebarMask"></div>
+
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="icon-btn hamburger" id="menuToggle" aria-label="打开菜单">
+                    <span data-icon="menu"></span>
+                </button>
+                <div>
+                    <div class="page-eyebrow" id="pageEyebrow">教务管理</div>
+                    <h1 class="page-title" id="pageTitle">工作台</h1>
+                    <div class="page-subtitle" id="pageSubtitle">正在加载当前用户信息…</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="semester-pill" id="semesterPill">
+                    <span class="dot"></span>
+                    <span id="semesterPillText">当前学期</span>
+                </div>
+                <div class="topbar-divider"></div>
+                <div class="user-chip">
+                    <div class="user-avatar" id="userAvatar">?</div>
+                    <div class="user-meta">
+                        <div class="user-name" id="userName">—</div>
+                        <div class="user-role" id="userRole">—</div>
+                    </div>
+                </div>
+                <button type="button" class="btn ghost logout-btn" id="logoutBtn">
+                    <span data-icon="logout"></span>
+                    <span>退出</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="view" id="view">
+            <div class="loading-state"><span class="spinner"></span><span>正在加载…</span></div>
+        </main>
+    </div>
+</div>
+
+<div id="modalRoot" class="modal-root"></div>
+<div id="toastRoot" class="toast-root"></div>
+
+<noscript>请启用 JavaScript 后使用本系统。</noscript>
+
+<script src="js/icons.js?v=1.0.3"></script>
+<script src="js/api.js?v=1.0.3"></script>
+<script src="js/ui.js?v=1.0.3"></script>
+<script src="js/app.js?v=1.0.3"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.grade.mapper.SemesterMapper">
+
+    <sql id="semesterColumns">
+        SELECT sem.id, sem.semester_code, sem.semester_name, sem.start_date, sem.end_date,
+               sem.is_current, sem.created_at,
+               (SELECT COUNT(*) FROM course_offering o WHERE o.semester_id = sem.id) AS offering_count
+        FROM semester sem
+    </sql>
+
+    <select id="selectList" resultType="com.grade.entity.Semester">
+        <include refid="semesterColumns"/>
+        ORDER BY sem.is_current DESC, sem.start_date DESC
+    </select>
+
+    <select id="selectById" resultType="com.grade.entity.Semester">
+        <include refid="semesterColumns"/>
+        WHERE sem.id = #{id}
+    </select>
+
+    <select id="selectCurrent" resultType="com.grade.entity.Semester">
+        <include refid="semesterColumns"/>
+        WHERE sem.is_current = 1
+        ORDER BY sem.start_date DESC
+        LIMIT 1
+    </select>
+
+    <update id="clearCurrent">
+        UPDATE semester SET is_current = 0 WHERE is_current = 1
+    </update>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO semester (semester_code, semester_name, start_date, end_date, is_current)
+        VALUES (#{semesterCode}, #{semesterName}, #{startDate}, #{endDate}, #{isCurrent})
+    </insert>
+
+    <update id="update">
+        UPDATE semester
+        SET semester_code = #{semesterCode},
+            semester_name = #{semesterName},
+            start_date = #{startDate},
+            end_date = #{endDate},
+            is_current = #{isCurrent}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM semester WHERE id = #{id}
+    </delete>
+
+    <select id="countOfferings" resultType="long">
+        SELECT COUNT(*) FROM course_offering WHERE semester_id = #{semesterId}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM semester
+    </select>
+
+</mapper>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.grade.mapper.CourseMapper">
+
+    <select id="selectList" resultType="com.grade.entity.Course">
+        SELECT c.id, c.course_code, c.course_name, c.credit, c.total_hours, c.course_type,
+               c.college_name, c.created_at,
+               (SELECT COUNT(*) FROM course_offering o WHERE o.course_id = c.id) AS offering_count
+        FROM course c
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (c.course_code LIKE CONCAT('%', #{keyword}, '%')
+                     OR c.course_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY c.course_code
+    </select>
+
+    <select id="selectById" resultType="com.grade.entity.Course">
+        SELECT c.id, c.course_code, c.course_name, c.credit, c.total_hours, c.course_type,
+               c.college_name, c.created_at,
+               (SELECT COUNT(*) FROM course_offering o WHERE o.course_id = c.id) AS offering_count
+        FROM course c
+        WHERE c.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO course (course_code, course_name, credit, total_hours, course_type, college_name)
+        VALUES (#{courseCode}, #{courseName}, #{credit}, #{totalHours}, #{courseType}, #{collegeName})
+    </insert>
+
+    <update id="update">
+        UPDATE course
+        SET course_code = #{courseCode},
+            course_name = #{courseName},
+            credit = #{credit},
+            total_hours = #{totalHours},
+            course_type = #{courseType},
+            college_name = #{collegeName}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM course WHERE id = #{id}
+    </delete>
+
+    <select id="countOfferings" resultType="long">
+        SELECT COUNT(*) FROM course_offering WHERE course_id = #{courseId}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM course
+    </select>
+
+</mapper>

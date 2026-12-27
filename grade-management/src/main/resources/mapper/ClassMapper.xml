@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.grade.mapper.ClassMapper">
+
+    <select id="selectList" resultType="com.grade.entity.ClassInfo">
+        SELECT c.id, c.class_code, c.class_name, c.major_id, m.major_name, c.grade_year,
+               c.advisor, c.created_at,
+               (SELECT COUNT(*) FROM student s WHERE s.class_id = c.id) AS student_count
+        FROM class_info c
+        JOIN major m ON m.id = c.major_id
+        <where>
+            <if test="majorId != null">
+                c.major_id = #{majorId}
+            </if>
+        </where>
+        ORDER BY c.grade_year DESC, c.class_code
+    </select>
+
+    <select id="selectById" resultType="com.grade.entity.ClassInfo">
+        SELECT c.id, c.class_code, c.class_name, c.major_id, m.major_name, c.grade_year,
+               c.advisor, c.created_at,
+               (SELECT COUNT(*) FROM student s WHERE s.class_id = c.id) AS student_count
+        FROM class_info c
+        JOIN major m ON m.id = c.major_id
+        WHERE c.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO class_info (class_code, class_name, major_id, grade_year, advisor)
+        VALUES (#{classCode}, #{className}, #{majorId}, #{gradeYear}, #{advisor})
+    </insert>
+
+    <update id="update">
+        UPDATE class_info
+        SET class_code = #{classCode},
+            class_name = #{className},
+            major_id = #{majorId},
+            grade_year = #{gradeYear},
+            advisor = #{advisor}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM class_info WHERE id = #{id}
+    </delete>
+
+    <select id="countStudents" resultType="long">
+        SELECT COUNT(*) FROM student WHERE class_id = #{classId}
+    </select>
+
+    <select id="countOfferings" resultType="long">
+        SELECT COUNT(*) FROM course_offering WHERE class_id = #{classId}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM class_info
+    </select>
+
+</mapper>
